@@ -14,7 +14,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="#home">
-      <span class="brand-mark" id="brand-mark">M</span>
+      <span class="brand-mark">AM</span>
       <span>
         <span class="brand-name" data-site-name>Muhammad Ashik <span class="blue">Madani</span></span><br>
         <span class="brand-role" data-site-role>Product Designer</span>
@@ -35,19 +35,17 @@
   <!-- Hero -->
   <section class="hero" id="home">
     <div class="wrap">
-      <div class="hero-panel">
-        <div>
-          <span class="hi-pill">👋 <span data-site-tagline>Hello There!</span></span>
-          <h1><span data-site-firstname>Muhammad Ashik</span> <span class="blue" data-site-lastname>Madani</span></h1>
-          <p class="hero-role" data-site-role>Product Designer</p>
-          <p class="hero-bio" data-site-bio>I'm an experienced Product Designer, collaborating with various companies and startups.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#works">🚀 View My Work →</a>
-            <a class="btn btn-ghost" id="cv-btn" href="#contact">⬇ Download CV</a>
-          </div>
+      <div class="hero-panel hero-center">
+        <div class="hero-photo-circle">
+          <img src="assets/images/profile-photo-circle.png" alt="Portrait photo of Muhammad Ashik Madani" width="260" height="260" fetchpriority="high">
         </div>
-        <div class="hero-photo">
-          <img src="assets/images/profile-photo.png" alt="Portrait photo of Muhammad Ashik Madani" width="860" height="1012" fetchpriority="high">
+        <h1><span data-site-firstname>Muhammad Ashik</span> <span data-site-lastname>Madani</span></h1>
+        <p class="hero-role" data-site-role>Digital Creator | Web Developer | AI Video Producer</p>
+        <span class="hero-divider" aria-hidden="true"></span>
+        <p class="hero-bio" data-site-bio>I create websites, apps, AI videos, and digital content to bring ideas to life.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">✈ Hire Me</a>
+          <a class="btn btn-ghost" id="cv-btn" href="#contact">⬇ Download CV</a>
         </div>
       </div>
     </div>
@@ -71,12 +69,14 @@
       <div class="panel">
         <div class="works-head">
           <div>
-            <h2 class="section-title">My <span class="blue">Works</span></h2>
+            <h2 class="section-title">Recent <span class="blue">Works</span></h2>
             <p class="section-sub">Some of my recent projects</p>
           </div>
-          <a class="btn btn-ghost" href="#works">View All Projects →</a>
         </div>
         <div class="works-grid" id="works-grid"></div>
+        <div class="view-more-wrap">
+          <a class="btn btn-ghost" id="view-more-btn" href="https://github.com/muhammadashikmadani08-tech" target="_blank" rel="noopener">View More Projects →</a>
+        </div>
       </div>
     </div>
   </section>
@@ -123,6 +123,17 @@
           <div class="form-result" id="form-result" hidden></div>
           <button class="btn btn-ghost" id="copy-message-btn" type="button" hidden style="margin-top:12px">Copy Message</button>
         </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Let's Work Together -->
+  <section id="cta">
+    <div class="wrap">
+      <div class="cta-panel">
+        <h2>Let's Work Together</h2>
+        <p>Have a project in mind? Let's discuss and make it real.</p>
+        <a class="btn btn-white" href="#contact">✈ Contact Me</a>
       </div>
     </div>
   </section>
