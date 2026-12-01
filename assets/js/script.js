@@ -8,11 +8,6 @@
   const $ = (sel) => document.querySelector(sel);
   const $$ = (sel) => Array.from(document.querySelectorAll(sel));
 
-  function setText(sel, value) {
-    const el = $(sel);
-    if (el && value) el.textContent = value;
-  }
-
   function escapeHtml(s) {
     return String(s)
       .replaceAll("&", "&amp;")
@@ -22,13 +17,22 @@
       .replaceAll("'", "&#39;");
   }
 
-  // ---- Fill header / hero / about from config ----
-  setText("[data-site-name]", config.name || "");
-  setText("[data-site-role]", config.role || "");
-  setText("[data-site-location]", config.location || "");
-  setText("[data-site-bio]", config.bio || "");
-  setText("[data-site-tagline]", config.tagline || "");
-  setText("[data-site-email]", config.email || "");
+  // ---- Name: split into first + last (last word in blue) ----
+  const fullName = (config.name || "").trim();
+  const nameParts = fullName.split(/\s+/);
+  const lastName = nameParts.length > 1 ? nameParts.pop() : "";
+  const firstName = nameParts.join(" ");
+  $$("[data-site-name]").forEach((el) => { el.textContent = fullName; });
+  $$("[data-site-firstname]").forEach((el) => { el.textContent = firstName || fullName; });
+  $$("[data-site-lastname]").forEach((el) => { el.textContent = lastName; });
+  const brandMark = $("#brand-mark");
+  if (brandMark && fullName) brandMark.textContent = fullName.charAt(0).toUpperCase();
+
+  // ---- Role / bio / tagline / email / links ----
+  $$("[data-site-role]").forEach((el) => { if (config.role) el.textContent = config.role; });
+  $$("[data-site-bio]").forEach((el) => { if (config.bio) el.textContent = config.bio; });
+  $$("[data-site-tagline]").forEach((el) => { if (config.tagline) el.textContent = config.tagline; });
+  $$("[data-site-email]").forEach((el) => { if (config.email) el.textContent = config.email; });
   const emailLink = $("[data-email-link]");
   if (emailLink && config.email && !config.email.includes("example.com")) {
     emailLink.href = "mailto:" + config.email;
@@ -40,24 +44,45 @@
     if (config.facebook) fbLink.href = config.facebook;
     else fbLink.style.display = "none";
   }
-  document.title = config.name ? config.name + " — Portfolio" : "Portfolio";
+  document.title = fullName ? fullName + " — Portfolio" : "Portfolio";
 
-  // ---- Marquee (duplicated for seamless scroll) ----
-  const marquee = $("#marquee-track");
-  if (marquee && Array.isArray(config.marquee)) {
-    const items = config.marquee.map((t) => "<span>" + escapeHtml(t) + "</span><span>✳</span>").join("");
-    marquee.innerHTML = items + items;
+  // ---- CV button: use cvUrl when set, otherwise scroll to contact ----
+  const cvBtn = $("#cv-btn");
+  if (cvBtn && config.cvUrl) {
+    cvBtn.href = config.cvUrl;
+    cvBtn.setAttribute("download", "");
+    cvBtn.removeAttribute("target");
   }
 
-  // ---- Services ----
-  const servicesEl = $("#services-grid");
-  if (servicesEl && Array.isArray(config.services)) {
-    servicesEl.innerHTML = config.services
-      .map(
-        (s) =>
-          "<article class='card'><div class='icon'>" + escapeHtml(s.icon || "✦") + "</div><h3>" +
-          escapeHtml(s.title) + "</h3><p>" + escapeHtml(s.description) + "</p></article>"
+  // ---- Skills grid ----
+  const skillsEl = $("#skills-grid");
+  if (skillsEl && Array.isArray(config.skills)) {
+    skillsEl.innerHTML = config.skills
+      .map((s) =>
+        "<div class='skill-tile'>" +
+        (s.icon ? "<img src='" + escapeHtml(s.icon) + "' alt='' loading='lazy'" + (s.invert ? " class='invert'" : "") + ">" : "") +
+        "<span>" + escapeHtml(s.name) + "</span></div>"
       )
+      .join("");
+  }
+
+  // ---- Works grid ----
+  const worksEl = $("#works-grid");
+  if (worksEl && Array.isArray(config.works)) {
+    worksEl.innerHTML = config.works
+      .map((w) => {
+        const cover = w.image
+          ? "<img src='" + escapeHtml(w.image) + "' alt='" + escapeHtml(w.title) + "' loading='lazy'>"
+          : "<div class='cover-text' style='background:" + escapeHtml(w.gradient || "linear-gradient(135deg,#1e9dff,#0b3d91)") + "'><b>" + escapeHtml(w.title) + "</b><small>" + escapeHtml(w.subtitle || "") + "</small></div>";
+        const badge = w.badge
+          ? "<span class='work-badge' style='background:" + escapeHtml(w.badgeColor || "#2196f3") + "'>" + escapeHtml(w.badge) + "</span>"
+          : "";
+        const inner = "<div class='work-cover'>" + cover + badge + "</div>" +
+          "<div class='work-body'><h3>" + escapeHtml(w.title) + "</h3><p>" + escapeHtml(w.description || "") + "</p></div>";
+        return w.link
+          ? "<a class='work-card' href='" + escapeHtml(w.link) + "' target='_blank' rel='noopener'>" + inner + "</a>"
+          : "<article class='work-card'>" + inner + "</article>";
+      })
       .join("");
   }
 
@@ -75,56 +100,25 @@
     toolsEl.innerHTML = config.tools.map((t) => "<span class='tool'>" + escapeHtml(t) + "</span>").join("");
   }
 
-  // ---- Projects + filter ----
-  const projectsEl = $("#projects-grid");
-  const filtersEl = $("#project-filters");
-  function renderProjects(filter) {
-    if (!projectsEl || !Array.isArray(config.projects)) return;
-    const list = config.projects.filter((p) => !filter || filter === "All" || p.category === filter);
-    projectsEl.innerHTML = list
-      .map(
-        (p) =>
-          "<article class='project-card'><div class='project-thumb" + (p.image ? " has-img" : "") + "'>" +
-          (p.image ? "<img src='" + escapeHtml(p.image) + "' alt='" + escapeHtml(p.title) + "' loading='lazy'>" : escapeHtml(p.title)) +
-          "</div><div class='project-body'><small>" + escapeHtml(p.category) + " • " + escapeHtml(p.year || "") +
-          "</small><h3>" + escapeHtml(p.title) + "</h3><p>" + escapeHtml(p.description) + "</p></div></article>"
-      )
-      .join("");
-    if (!list.length) projectsEl.innerHTML = "<p>No projects in this category yet.</p>";
-  }
-  if (filtersEl && Array.isArray(config.projects)) {
-    const cats = ["All"].concat(Array.from(new Set(config.projects.map((p) => p.category))));
-    filtersEl.innerHTML = cats
-      .map((c, i) => "<button type='button' class='filter-btn" + (i === 0 ? " active" : "") + "' data-filter='" + escapeHtml(c) + "'>" + escapeHtml(c) + "</button>")
-      .join("");
-    filtersEl.addEventListener("click", (e) => {
-      const btn = e.target.closest(".filter-btn");
-      if (!btn) return;
-      $$(".filter-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderProjects(btn.dataset.filter);
-    });
-  }
-  renderProjects("All");
-
-  // ---- Process ----
-  const processEl = $("#process-grid");
-  if (processEl && Array.isArray(config.process)) {
-    processEl.innerHTML = config.process
-      .map((p) => "<article class='card'><b class='step'>" + escapeHtml(p.step) + "</b><h3>" + escapeHtml(p.title) + "</h3><p>" + escapeHtml(p.description) + "</p></article>")
-      .join("");
-  }
-
-  // ---- Mobile menu ----
+  // ---- Hamburger menu ----
   const menuBtn = $("#menu-btn");
-  const navLinks = $("#nav-links");
-  if (menuBtn && navLinks) {
-    menuBtn.addEventListener("click", () => navLinks.classList.toggle("open"));
-    navLinks.addEventListener("click", (e) => { if (e.target.tagName === "A") navLinks.classList.remove("open"); });
+  const drawer = $("#nav-drawer");
+  if (menuBtn && drawer) {
+    menuBtn.addEventListener("click", () => drawer.classList.toggle("open"));
+    drawer.addEventListener("click", (e) => { if (e.target.tagName === "A") drawer.classList.remove("open"); });
   }
+
+  // ---- Bottom nav active state ----
+  const navLinks = $$(".bottom-nav a");
+  navLinks.forEach((a) => {
+    a.addEventListener("click", () => {
+      navLinks.forEach((x) => x.classList.remove("active"));
+      a.classList.add("active");
+    });
+  });
 
   // ---- Footer year ----
-  setText("[data-year]", String(new Date().getFullYear()));
+  $$("[data-year]").forEach((el) => { el.textContent = String(new Date().getFullYear()); });
 
   // ---- Contact form: validation + safe draft (no backend by default) ----
   const form = $("#contact-form");
@@ -135,7 +129,6 @@
       const name = form.elements["name"].value.trim();
       const email = form.elements["email"].value.trim();
       const message = form.elements["message"].value.trim();
-      // Basic validation (also enforced by required + type=email in HTML)
       if (name.length < 2 || message.length < 10 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         e.preventDefault();
         if (result) {
@@ -144,18 +137,15 @@
         }
         return;
       }
-      // If a Formspree ID is set in config.js, let the browser POST there.
-      // Otherwise stop the submit and build a safe mailto draft instead.
       if (!config.formspreeFormId) {
         e.preventDefault();
         const draft = "To: " + (config.email || "") + "\nFrom: " + name + " <" + email + ">\n\n" + message;
         if (result) { result.hidden = false; result.textContent = draft; }
         if (copyBtn) copyBtn.hidden = false;
         const subject = encodeURIComponent("Portfolio enquiry from " + name);
-        const body = encodeURIComponent("Hi " + (config.name || "") + ",\n\n" + message + "\n\n— " + name + " (" + email + ")");
+        const body = encodeURIComponent("Hi " + (fullName || "") + ",\n\n" + message + "\n\n— " + name + " (" + email + ")");
         window.location.href = "mailto:" + (config.email || "") + "?subject=" + subject + "&body=" + body;
       }
-      // If Formspree is configured, form.action is set below and the POST goes there.
     });
     if (config.formspreeFormId) {
       form.action = "https://formspree.io/f/" + config.formspreeFormId;

@@ -22,6 +22,35 @@ const SITE_CONFIG = {
   // উদাহরণ: "abcdwxyz" — আসল ID https://formspree.io থেকে নিতে হবে।
   formspreeFormId: "",
 
+  // CV: CV PDF-এর লিংক বসালে "Download CV" বাটন কাজ করবে। খালি থাকলে বাটন Contact-এ নিয়ে যাবে।
+  cvUrl: "",
+
+  // Skills — SAMPLE: রেফারেন্স ডিজাইনের স্কিলগুলো। নিজের স্কিল বসিয়ে নাও।
+  // icon: devicon লোগোর লিংক। নিজের স্কিলের লোগো লাগলে https://devicons.github.io থেকে লিংক নাও।
+  skills: [
+    { name: "HTML", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" },
+    { name: "CSS", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" },
+    { name: "JavaScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" },
+    { name: "React", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
+    { name: "Next.js", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg", invert: true },
+    { name: "WordPress", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/wordpress/wordpress-plain.svg" },
+    { name: "Python", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" },
+    { name: "PHP", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" },
+    { name: "MySQL", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" },
+    { name: "Figma", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" },
+    { name: "Photoshop", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/photoshop/photoshop-plain.svg" },
+    { name: "Illustrator", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/illustrator/illustrator-plain.svg" },
+  ],
+
+  // Works — প্রথম ২টা তোমার আসল প্রজেক্ট; শেষ ২টা SAMPLE, নিজের প্রজেক্ট বসিয়ে নাও।
+  // image খালি রাখলে gradient কভার + title দেখাবে; image দিলে সেই ছবি দেখাবে।
+  works: [
+    { title: "Daily Our Times", subtitle: "Bengali News Portal", badge: "News Portal", badgeColor: "#e53935", gradient: "linear-gradient(135deg,#4fc3f7,#0b3d91)", description: "বাংলা নিউজ পোর্টাল — প্রতিদিনের খবর।", link: "https://muhammadashikmadani08-tech.github.io/daily-our-times/" },
+    { title: "Student ID Card Scanner", subtitle: "Scan • Manage • Track", badge: "Android App", badgeColor: "#8e24aa", gradient: "linear-gradient(135deg,#2aa5ff,#0b3d91)", description: "QR স্ক্যান করে হাজিরা, শিক্ষার্থীর তথ্য ও রিপোর্ট — অফলাইন ও ক্লাউড ভার্সন।" },
+    { title: "E-commerce App Design", subtitle: "SAMPLE — নিজেরটা বসাও", badge: "App Design", badgeColor: "#43a047", image: "assets/images/projects/ecommerce-app.jpg", description: "A clean shopping app with simple checkout flow." },
+    { title: "Business Website", subtitle: "SAMPLE — নিজেরটা বসাও", badge: "Website Design", badgeColor: "#43a047", image: "assets/images/projects/business-website.jpg", description: "A fast, responsive website for a local business." },
+  ],
+
   stats: [
     { value: "600+", label: "Project Completed" },
     { value: "50+", label: "Industry Covered" },
