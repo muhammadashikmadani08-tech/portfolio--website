@@ -6,7 +6,7 @@
 
 const SITE_CONFIG = {
   // TODO: তোমার আসল তথ্য বসাও
-  name: "Muhammad Ashik",
+  name: "Muhammad Ashik Madani",
   firstName: "Muhammad Ashik",
   // EXAMPLE: নিচের role / bio / stats / services / projects
   // রেফারেন্স ডিজাইন থেকে নেওয়া উদাহরণ — নিজেরটা বসিয়ে নাও।
