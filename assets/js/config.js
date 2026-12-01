@@ -10,10 +10,10 @@ const SITE_CONFIG = {
   firstName: "Muhammad Ashik",
   // EXAMPLE: নিচের role / bio / stats / services / projects
   // রেফারেন্স ডিজাইন থেকে নেওয়া উদাহরণ — নিজেরটা বসিয়ে নাও।
-  role: "Product Designer",
+  role: "Digital Creator | Web Developer | AI Video Producer",
   location: "Bangladesh",
   tagline: "Hello There!",
-  bio: "I'm an experienced Product Designer, collaborating with various companies and startups. Replace this bio with your own story.",
+  bio: "I create websites, apps, AI videos, and digital content to bring ideas to life.",
   email: "you@example.com", // TODO: আসল ইমেইল বসাও
   github: "https://github.com/muhammadashikmadani08-tech",
   facebook: "", // TODO: চাইলে ফেসবুক প্রোফাইল লিংক বসাও, না চাইলে খালি রাখো

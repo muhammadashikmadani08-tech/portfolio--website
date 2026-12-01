@@ -25,9 +25,6 @@
   $$("[data-site-name]").forEach((el) => { el.textContent = fullName; });
   $$("[data-site-firstname]").forEach((el) => { el.textContent = firstName || fullName; });
   $$("[data-site-lastname]").forEach((el) => { el.textContent = lastName; });
-  const brandMark = $("#brand-mark");
-  if (brandMark && fullName) brandMark.textContent = fullName.charAt(0).toUpperCase();
-
   // ---- Role / bio / tagline / email / links ----
   $$("[data-site-role]").forEach((el) => { if (config.role) el.textContent = config.role; });
   $$("[data-site-bio]").forEach((el) => { if (config.bio) el.textContent = config.bio; });
@@ -39,6 +36,8 @@
   }
   const githubLink = $("[data-github-link]");
   if (githubLink && config.github) githubLink.href = config.github;
+  const viewMoreBtn = $("#view-more-btn");
+  if (viewMoreBtn && config.github) viewMoreBtn.href = config.github;
   const fbLink = $("[data-facebook-link]");
   if (fbLink) {
     if (config.facebook) fbLink.href = config.facebook;
