@@ -85,6 +85,16 @@
       .join("");
   }
 
+  // ---- Services grid ----
+  const servicesEl = $("#services-grid");
+  if (servicesEl && Array.isArray(config.services)) {
+    servicesEl.innerHTML = config.services
+      .map((s, i) =>
+        "<article class='service-card'><span class='service-num'>" + String(i + 1).padStart(2, "0") + "</span><h3>" + escapeHtml(s.title) + "</h3><p>" + escapeHtml(s.description) + "</p></article>"
+      )
+      .join("");
+  }
+
   // ---- Stats ----
   const statsEl = $("#stats");
   if (statsEl && Array.isArray(config.stats)) {

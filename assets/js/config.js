@@ -59,19 +59,24 @@ const SITE_CONFIG = {
 
   services: [
     {
-      title: "UI/UX Design",
-      description: "User-friendly interfaces and smooth experiences, from research to final screens.",
-      icon: "◈",
+      title: "Website Development",
+      description: "Modern, responsive websites and web apps — from personal portfolios to Bengali news portals.",
+      icon: "▤",
     },
     {
-      title: "Application Design",
-      description: "Mobile and web app design with clear flows, wireframes and prototypes.",
+      title: "Android App Development",
+      description: "Apps that work in real life — like the Student ID Card Scanner with QR attendance for madrasas.",
       icon: "▣",
     },
     {
-      title: "Website Design",
-      description: "Modern, responsive websites that look good on phone, tablet and desktop.",
-      icon: "▤",
+      title: "AI Video Production",
+      description: "AI-powered videos with Bengali voiceover and visuals — explainers, ads and stories.",
+      icon: "▶",
+    },
+    {
+      title: "Digital Content",
+      description: "News, posts and digital content that reaches people — including the Daily Our Desh news portal.",
+      icon: "◈",
     },
   ],
 
