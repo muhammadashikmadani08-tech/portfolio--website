@@ -47,8 +47,11 @@ const SITE_CONFIG = {
   works: [
     { title: "Daily Our Times", subtitle: "Bengali News Portal", badge: "News Portal", badgeColor: "#e53935", gradient: "linear-gradient(135deg,#4fc3f7,#0b3d91)", description: "বাংলা নিউজ পোর্টাল — প্রতিদিনের খবর।", link: "https://muhammadashikmadani08-tech.github.io/daily-our-times/" },
     { title: "Student ID Card Scanner", subtitle: "Scan • Manage • Track", badge: "Android App", badgeColor: "#8e24aa", gradient: "linear-gradient(135deg,#2aa5ff,#0b3d91)", description: "QR স্ক্যান করে হাজিরা, শিক্ষার্থীর তথ্য ও রিপোর্ট — অফলাইন ও ক্লাউড ভার্সন।" },
-    { title: "E-commerce App Design", subtitle: "SAMPLE — নিজেরটা বসাও", badge: "App Design", badgeColor: "#43a047", image: "assets/images/projects/ecommerce-app.jpg", description: "A clean shopping app with simple checkout flow." },
-    { title: "Business Website", subtitle: "SAMPLE — নিজেরটা বসাও", badge: "Website Design", badgeColor: "#43a047", image: "assets/images/projects/business-website.jpg", description: "A fast, responsive website for a local business." },
+    { title: "Daily Our Desh", subtitle: "Bengali News Portal", badge: "News Portal", badgeColor: "#2e7d32", gradient: "linear-gradient(135deg,#66bb6a,#1b5e20)", description: "নিজের ডোমেইনে চলা বাংলা নিউজ পোর্টাল — প্রতিদিনের খবর, ফটো কার্ড ও SEO সেটআপসহ।", link: "https://dailyourdesh.top/" },
+    { title: "Nidaun Nahda International Madrasa", subtitle: "Madrasa Website", badge: "WordPress", badgeColor: "#0f766e", gradient: "linear-gradient(135deg,#2dd4bf,#115e59)", description: "মাদরাসার ওয়ার্ডপ্রেস ওয়েবসাইট — নোটিশ, ভর্তি আবেদন ও নিজস্ব অ্যাডমিন প্যানেলসহ।", link: "https://nidaunnahda.online/" },
+    { title: "KBN Leather BD", subtitle: "Online Shoe Shop", badge: "E-commerce", badgeColor: "#ef6c00", gradient: "linear-gradient(135deg,#ffb74d,#e65100)", description: "চামড়ার জুতার অনলাইন শপ — WooCommerce, ক্যাশ অন ডেলিভারি ও অর্ডার ড্যাশবোর্ডসহ।", link: "https://kbnleatherbd.shop/" },
+    { title: "Markajul Quran Model Madrasha", subtitle: "Madrasa Website", badge: "Website", badgeColor: "#1565c0", gradient: "linear-gradient(135deg,#64b5f6,#0d47a1)", description: "মাদরাসার ওয়েবসাইট — বিভাগ, শিক্ষক ও ভর্তি তথ্যসহ।", link: "https://muhammadashikmadani08-tech.github.io/markajul-quran-model-madrasha/" },
+    { title: "Guardian App", subtitle: "Attendance Notification", badge: "Android App", badgeColor: "#6a1b9a", gradient: "linear-gradient(135deg,#ba68c8,#4a148c)", description: "অভিভাবকদের অ্যাপ — সন্তানের হাজিরা ও ছুটির নোটিফিকেশন সঙ্গে সঙ্গে পৌঁছে যায়।" },
   ],
 
   stats: [
