@@ -51,6 +51,7 @@ const SITE_CONFIG = {
     { title: "Nidaun Nahda International Madrasa", subtitle: "Madrasa Website", badge: "WordPress", badgeColor: "#0f766e", gradient: "linear-gradient(135deg,#2dd4bf,#115e59)", description: "মাদরাসার ওয়ার্ডপ্রেস ওয়েবসাইট — নোটিশ, ভর্তি আবেদন ও নিজস্ব অ্যাডমিন প্যানেলসহ।", link: "https://nidaunnahda.online/" },
     { title: "KBN Leather BD", subtitle: "Online Shoe Shop", badge: "E-commerce", badgeColor: "#ef6c00", gradient: "linear-gradient(135deg,#ffb74d,#e65100)", description: "চামড়ার জুতার অনলাইন শপ — WooCommerce, ক্যাশ অন ডেলিভারি ও অর্ডার ড্যাশবোর্ডসহ।", link: "https://kbnleatherbd.shop/" },
     { title: "Markajul Quran Model Madrasha", subtitle: "Madrasa Website", badge: "Website", badgeColor: "#1565c0", gradient: "linear-gradient(135deg,#64b5f6,#0d47a1)", description: "মাদরাসার ওয়েবসাইট — বিভাগ, শিক্ষক ও ভর্তি তথ্যসহ।", link: "https://muhammadashikmadani08-tech.github.io/markajul-quran-model-madrasha/" },
+     { title: "Medua Aid — মেদুয়া স্বেচ্ছাসেবী সংগঠন", subtitle: "Voluntary Organization", badge: "Website", badgeColor: "#00796b", gradient: "linear-gradient(135deg,#4db6ac,#004d40)", description: "মেদুয়া স্বেচ্ছাসেবী সংগঠনের ওয়েবসাইট — সেবা, কার্যক্রম ও যোগাযোগের তথ্যসহ", link: "https://medua-aid.netlify.app/" },
     { title: "Guardian App", subtitle: "Attendance Notification", badge: "Android App", badgeColor: "#6a1b9a", gradient: "linear-gradient(135deg,#ba68c8,#4a148c)", description: "অভিভাবকদের অ্যাপ — সন্তানের হাজিরা ও ছুটির নোটিফিকেশন সঙ্গে সঙ্গে পৌঁছে যায়।" },
   ],
 
