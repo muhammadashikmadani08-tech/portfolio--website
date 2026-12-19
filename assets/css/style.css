@@ -247,3 +247,28 @@ footer a { color: var(--muted); text-decoration: none; }
   .works-grid { grid-template-columns: 1fr; }
   .panel { padding: 22px 18px; }
 }
+
+/* Rotating glow ring behind hero photo */
+.hero-photo-circle::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(308px, 74vw);
+  height: min(308px, 74vw);
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(33,150,243,.0) 40deg, rgba(33,150,243,.85) 110deg, rgba(120,200,255,.95) 150deg, rgba(33,150,243,.0) 220deg, transparent 360deg);
+  filter: blur(16px);
+  opacity: .9;
+  z-index: -1;
+  pointer-events: none;
+  animation: hero-glow-spin 7s linear infinite;
+}
+@keyframes hero-glow-spin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo-circle::before { animation: none; transform: translate(-50%, -50%); }
+}
+.hero-photo-circle img { position: relative; z-index: 2; }
