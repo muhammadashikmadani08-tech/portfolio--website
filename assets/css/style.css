@@ -212,7 +212,7 @@ footer a { color: var(--muted); text-decoration: none; }
 
 /* ---------- Centered hero (reference style) ---------- */
 .hero-center { text-align: center; display: block; padding: 40px 30px; }
-.hero-photo-circle { display: flex; justify-content: center; margin-bottom: 20px; }
+.hero-photo-circle { display: flex; justify-content: center; margin-bottom: 20px; position: relative; z-index: 2; }
 .hero-photo-circle img {
   width: min(280px, 68vw); height: min(280px, 68vw); object-fit: cover;
   border-radius: 50%; border: 4px solid var(--accent-2);
