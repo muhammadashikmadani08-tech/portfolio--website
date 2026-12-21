@@ -1,72 +1,172 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin Panel — Portfolio</title>
-<link rel="stylesheet" href="../assets/css/style.css">
+<title>Admin Panel — Muhammad Ashik Madani Portfolio</title>
+<meta name="robots" content="noindex,nofollow">
 <style>
-.admin{max-width:860px;margin:0 auto;padding:28px 20px}
-.admin label{display:block;font-weight:700;margin:14px 0 4px}
-.admin input,.admin textarea{width:100%;padding:10px;border:1px solid #ccc;border-radius:10px;font:inherit}
-.admin textarea{min-height:90px}
-.notice{background:#fff8db;border:1px solid #f5b301;border-radius:12px;padding:14px}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f8fafc;color:#0f172a}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 60px}
+h1{font-size:26px;margin:6px 0}h2{font-size:19px;margin:26px 0 10px}
+.card{background:#fff;border:1px solid #dbe3ee;border-radius:16px;padding:18px;margin:14px 0}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 4px}
+input,textarea,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;font-size:15px;background:#fff}
+textarea{min-height:70px}
+.btn{display:inline-block;background:#2563eb;color:#fff;border:0;border-radius:999px;padding:12px 22px;font-weight:700;font-size:15px;cursor:pointer;margin:8px 8px 0 0}
+.btn.ghost{background:#fff;color:#0f172a;border:1.5px solid #94a3b8}
+.btn.red{background:#dc2626}.btn.small{padding:7px 14px;font-size:13px}
+.note{background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:14px;font-size:14px;line-height:1.7}
+.warn{background:#fff7ed;border-color:#fed7aa}
+.work{border:1px solid #dbe3ee;border-radius:14px;padding:14px;margin:12px 0;background:#fbfdff}
+.work-head{display:flex;align-items:center;gap:12px}.work-head img{width:54px;height:54px;object-fit:contain;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:4px}
+.work-head b{font-size:16px}.sp{flex:1}
+#status{white-space:pre-wrap;font-size:14px;line-height:1.7;margin-top:12px}
+a{color:#2563eb}
 </style>
 </head>
 <body>
-<main class="admin">
-  <p><a href="../">← Back to site</a></p>
-  <h1>Admin Panel <span style="color:#888;font-size:16px">(local only)</span></h1>
-  <p class="notice"><strong>Important:</strong> Changes here are saved only in <em>this browser</em> (localStorage) for preview. They do <strong>not</strong> change the live site. To publish, click “Download updated config.js”, replace <code>assets/js/config.js</code> in the project, commit and push to GitHub. No password is used because this panel has no server — do not put secrets here.</p>
-  <form id="admin-form">
-    <label>Name <input name="name" type="text"></label>
-    <label>Role <input name="role" type="text"></label>
-    <label>Location <input name="location" type="text"></label>
-    <label>Bio <textarea name="bio"></textarea></label>
-    <label>Email <input name="email" type="email"></label>
-    <label>GitHub URL <input name="github" type="url"></label>
-    <label>Facebook URL (leave empty to hide) <input name="facebook" type="url"></label>
-    <label>Formspree Form ID (optional, example only — get a real ID from formspree.io) <input name="formspreeFormId" type="text" placeholder="e.g. abcdwxyz"></label>
-    <label>Services (one per line: Title | Description) <textarea name="servicesText" rows="5"></textarea></label>
-    <label>Projects (one per line: Title | Category | Year | Description) <textarea name="projectsText" rows="6"></textarea></label>
-    <button class="btn" type="submit">Save preview (this browser only)</button>
-    <button class="btn btn-outline" id="download-btn" type="button">Download updated config.js</button>
-    <button class="btn btn-outline" id="reset-btn" type="button">Reset to defaults</button>
-  </form>
-  <p id="saved-note" hidden>Saved for preview in this browser.</p>
+<main class="wrap">
+<p><a href="../">← সাইটে ফিরে যাও</a></p>
+<h1>Admin Panel</h1>
+<p>এখান থেকে নতুন কাজ (Recent Works) যোগ, বদল আর মুছতে পারবে। Publish চাপলে সরাসরি live সাইটে আপডেট হয়ে যাবে।</p>
+
+<div class="card">
+<h2>১. GitHub Token বসাও (একবারই)</h2>
+<div class="note warn">Publish করতে GitHub-এর একটা token লাগবে। Token শুধু তোমার এই ব্রাউজারেই থাকবে, কোথাও পাঠানো হবে না, আমাকেও দিতে হবে না।<br>
+<b>Token বানানোর নিয়ম:</b> GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token → Repository access: শুধু <b>portfolio--website</b> → Permissions: <b>Contents: Read and write</b> → Generate করে token-টা কপি করে নিচে বসাও।</div>
+<label>GitHub Token</label>
+<input id="token" type="password" placeholder="github_pat_...">
+<button class="btn ghost" id="save-token" type="button">Token সেভ করো</button>
+<button class="btn ghost" id="clear-token" type="button">Token মুছে ফেলো</button>
+</div>
+
+<div class="card">
+<h2>২. আমার তথ্য</h2>
+<label>নাম</label><input id="f-name">
+<label>Role</label><input id="f-role">
+<label>Bio</label><textarea id="f-bio"></textarea>
+<label>Email</label><input id="f-email">
+</div>
+
+<div class="card">
+<h2>৩. আমার কাজ (Recent Works)</h2>
+<div id="works"></div>
+<button class="btn" id="add-work" type="button">+ নতুন কাজ যোগ করো</button>
+</div>
+
+<button class="btn" id="publish" type="button">🚀 Publish করো (live সাইটে যাবে)</button>
+<div id="status"></div>
 </main>
-<script src="../assets/js/config.js"></script>
+
+<script src="../assets/js/config.js?v=20261221-1"></script>
 <script>
 (function(){
-  var KEY="portfolio-admin-config-v1";
-  var form=document.getElementById("admin-form");
-  function getCfg(){ try{ var s=localStorage.getItem(KEY); if(s) return JSON.parse(s); }catch(e){} return window.SITE_CONFIG||{}; }
-  function fill(cfg){
-    form.name.value=cfg.name||""; form.role.value=cfg.role||""; form.location.value=cfg.location||"";
-    form.bio.value=cfg.bio||""; form.email.value=cfg.email||""; form.github.value=cfg.github||"";
-    form.facebook.value=cfg.facebook||""; form.formspreeFormId.value=cfg.formspreeFormId||"";
-    form.servicesText.value=(cfg.services||[]).map(function(s){return s.title+" | "+s.description;}).join("\n");
-    form.projectsText.value=(cfg.projects||[]).map(function(p){return p.title+" | "+p.category+" | "+(p.year||"")+" | "+p.description;}).join("\n");
-  }
-  fill(getCfg());
-  form.addEventListener("submit",function(e){
-    e.preventDefault();
-    var cfg=getCfg();
-    cfg.name=form.name.value.trim(); cfg.role=form.role.value.trim(); cfg.location=form.location.value.trim();
-    cfg.bio=form.bio.value.trim(); cfg.email=form.email.value.trim(); cfg.github=form.github.value.trim();
-    cfg.facebook=form.facebook.value.trim(); cfg.formspreeFormId=form.formspreeFormId.value.trim();
-    cfg.services=form.servicesText.value.split("\n").filter(Boolean).map(function(line){var p=line.split("|");return {title:(p[0]||"").trim(),description:(p[1]||"").trim(),icon:"✦"};});
-    cfg.projects=form.projectsText.value.split("\n").filter(Boolean).map(function(line){var p=line.split("|");return {title:(p[0]||"").trim(),category:(p[1]||"").trim(),year:(p[2]||"").trim(),description:(p[3]||"").trim()};});
-    localStorage.setItem(KEY,JSON.stringify(cfg));
-    document.getElementById("saved-note").hidden=false;
-  });
-  document.getElementById("download-btn").addEventListener("click",function(){
-    var cfg=getCfg();
-    var out="const SITE_CONFIG = "+JSON.stringify(cfg,null,2)+";\nif (typeof window !== 'undefined') window.SITE_CONFIG = SITE_CONFIG;\n";
-    var blob=new Blob([out],{type:"text/javascript"});
-    var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="config.js"; a.click(); URL.revokeObjectURL(a.href);
-  });
-  document.getElementById("reset-btn").addEventListener("click",function(){ localStorage.removeItem(KEY); fill(window.SITE_CONFIG||{}); });
+"use strict";
+var OWNER="muhammadashikmadani08-tech", REPO="portfolio--website", BRANCH="main";
+var $=function(id){return document.getElementById(id)};
+var status=function(m){$("status").textContent=m};
+var works=JSON.parse(JSON.stringify(SITE_CONFIG.works||[]));
+var pendingLogos={}; // index -> {name, base64}
+$("f-name").value=SITE_CONFIG.name||""; $("f-role").value=SITE_CONFIG.role||"";
+$("f-bio").value=SITE_CONFIG.bio||""; $("f-email").value=SITE_CONFIG.email||"";
+$("token").value=localStorage.getItem("gh_token")||"";
+$("save-token").onclick=function(){localStorage.setItem("gh_token",$("token").value.trim());status("✅ Token সেভ হয়েছে এই ব্রাউজারে।")};
+$("clear-token").onclick=function(){localStorage.removeItem("gh_token");$("token").value="";status("Token মুছে ফেলা হয়েছে।")};
+
+function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
+function render(){
+ var html="";
+ works.forEach(function(w,i){
+  html+='<div class="work"><div class="work-head">'
+   +(w.logo?'<img src="../'+esc(w.logo)+'" alt="">':'')
+   +'<b>'+esc(w.title||"নতুন কাজ")+'</b><span class="sp"></span>'
+   +'<button class="btn ghost small" data-up="'+i+'" type="button">↑</button>'
+   +'<button class="btn ghost small" data-down="'+i+'" type="button">↓</button>'
+   +'<button class="btn red small" data-del="'+i+'" type="button">মুছো</button></div>'
+   +'<label>কাজের নাম</label><input data-f="title" data-i="'+i+'" value="'+esc(w.title)+'">'
+   +'<label>লোগো ছবি বদলাতে চাইলে নতুন ছবি দাও</label><input type="file" accept="image/*" data-logo="'+i+'">'
+   +'<label>Badge (যেমন: Website / Android App / News Portal)</label><input data-f="badge" data-i="'+i+'" value="'+esc(w.badge)+'">'
+   +'<label>বিবরণ</label><textarea data-f="description" data-i="'+i+'">'+esc(w.description)+'</textarea>'
+   +'<label>লিংক (না থাকলে খালি রাখো)</label><input data-f="link" data-i="'+i+'" value="'+esc(w.link)+'">'
+   +'<label>কার্ডের রঙ</label><select data-f="gradient" data-i="'+i+'">'
+   +gradOptions(w.gradient)+'</select></div>';
+ });
+ $("works").innerHTML=html;
+ bind();
+}
+function gradOptions(cur){
+ var opts=[["নীল","linear-gradient(135deg,#2aa5ff,#0b3d91)"],["সবুজ","linear-gradient(135deg,#66bb6a,#1b5e20)"],["টিল","linear-gradient(135deg,#2dd4bf,#115e59)"],["কমলা","linear-gradient(135deg,#ffb74d,#e65100)"],["বেগুনি","linear-gradient(135deg,#ba68c8,#4a148c)"],["লাল","linear-gradient(135deg,#ef5350,#b71c1c)"],["গোলাপি","linear-gradient(135deg,#f48fb1,#ad1457)"],["ধূসর","linear-gradient(135deg,#90a4ae,#37474f)"]];
+ return opts.map(function(o){return '<option value="'+o[1]+'"'+(o[1]===cur?" selected":"")+'>'+o[0]+'</option>'}).join("");
+}
+function bind(){
+ document.querySelectorAll("[data-f]").forEach(function(el){
+  el.oninput=el.onchange=function(){works[+el.dataset.i][el.dataset.f]=el.value; if(el.dataset.f==="title")renderKeep();};
+ });
+ document.querySelectorAll("[data-del]").forEach(function(b){b.onclick=function(){if(confirm("এই কাজটা মুছে ফেলবে?")){works.splice(+b.dataset.del,1);render();}}});
+ document.querySelectorAll("[data-up]").forEach(function(b){b.onclick=function(){var i=+b.dataset.up;if(i>0){var t=works[i-1];works[i-1]=works[i];works[i]=t;render();}}});
+ document.querySelectorAll("[data-down]").forEach(function(b){b.onclick=function(){var i=+b.dataset.down;if(i<works.length-1){var t=works[i+1];works[i+1]=works[i];works[i]=t;render();}}});
+ document.querySelectorAll("[data-logo]").forEach(function(inp){
+  inp.onchange=function(){
+   var file=inp.files[0]; if(!file)return;
+   var r=new FileReader();
+   r.onload=function(){
+    var b64=String(r.result).split(",")[1];
+    var slug=(works[+inp.dataset.logo].title||"work").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"work";
+    var ext=(file.name.split(".").pop()||"png").toLowerCase();
+    pendingLogos[inp.dataset.logo]={path:"assets/images/logos/"+slug+"-"+Date.now()+"."+ext,base64:b64};
+    status("লোগো তৈরি আছে, Publish চাপলে উঠে যাবে।");
+   };
+   r.readAsDataURL(file);
+  };
+ });
+}
+var renderTimer=null;
+function renderKeep(){clearTimeout(renderTimer);renderTimer=setTimeout(render,800)}
+$("add-work").onclick=function(){
+ works.push({title:"",logo:"",subtitle:"",badge:"Website",badgeColor:"#2563eb",gradient:"linear-gradient(135deg,#2aa5ff,#0b3d91)",description:"",link:""});
+ render(); window.scrollTo(0,document.body.scrollHeight);
+};
+render();
+
+function api(path,opts){
+ var token=$("token").value.trim();
+ return fetch("https://api.github.com/repos/"+OWNER+"/"+REPO+"/"+path,Object.assign({headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json"}},opts||{}))
+ .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j&&j.message)||("HTTP "+r.status));return j})});
+}
+function b64encode(str){return btoa(unescape(encodeURIComponent(str)))}
+function putFile(path,base64,message,sha){
+ var body={message:message,content:base64,branch:BRANCH}; if(sha)body.sha=sha;
+ return api("contents/"+path,{method:"PUT",body:JSON.stringify(body)});
+}
+$("publish").onclick=function(){
+ var token=$("token").value.trim();
+ if(!token){status("⚠️ আগে উপরে GitHub Token বসাও।");return}
+ status("Publish হচ্ছে... অপেক্ষা করো।");
+ var chain=Promise.resolve();
+ Object.keys(pendingLogos).forEach(function(i){
+  var p=pendingLogos[i];
+  chain=chain.then(function(){return putFile(p.path,p.base64,"Add logo from admin panel")})
+   .then(function(){works[+i].logo=p.path});
+ });
+ chain.then(function(){return api("contents/assets/js/config.js?ref="+BRANCH)})
+ .then(function(file){
+  var text=decodeURIComponent(escape(atob(file.content.replace(/\n/g,""))));
+  text=replaceField(text,"name",$("f-name").value);
+  text=replaceField(text,"role",$("f-role").value);
+  text=replaceField(text,"bio",$("f-bio").value);
+  text=replaceField(text,"email",$("f-email").value);
+  var worksJs="works: "+JSON.stringify(works,null,4).replace(/\n/g,"\n  ")+",";
+  text=text.replace(/works:\s*\[[\s\S]*?\n  \],/,worksJs);
+  return putFile("assets/js/config.js",b64encode(text),"Update portfolio from admin panel",file.sha);
+ })
+ .then(function(){pendingLogos={};status("✅ Publish হয়ে গেছে! ১-২ মিনিটে live সাইটে দেখা যাবে:\nhttps://muhammadashikmadani08-tech.github.io/portfolio--website/")})
+ .catch(function(e){status("❌ হয়নি: "+e.message+"\nToken ঠিক আছে কিনা আর Contents: Read and write দেওয়া আছে কিনা দেখো।")});
+};
+function replaceField(text,key,val){
+ var re=new RegExp("(\\b"+key+":\\s*\")[^\"]*(\")");
+ return text.replace(re,"$1"+String(val).replace(/\\/g,"\\\\").replace(/"/g,'\\"')+"$2");
+}
 })();
 </script>
 </body>
