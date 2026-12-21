@@ -322,3 +322,6 @@ footer a { color: var(--muted); text-decoration: none; }
 /* Photo border itself becomes the dotted circle */
 .hero-photo-circle::before { display: none; }
 .hero-photo-circle img { border: 5px dotted var(--accent-2); }
+
+/* Solid circle border, nothing around */
+.hero-photo-circle img { border: 4px solid var(--accent-2); }
