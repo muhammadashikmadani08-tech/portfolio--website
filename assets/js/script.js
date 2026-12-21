@@ -70,9 +70,11 @@
   if (worksEl && Array.isArray(config.works)) {
     worksEl.innerHTML = config.works
       .map((w) => {
-        const cover = w.image
+        const cover = w.logo
+          ? "<div class='cover-logo' style='background:" + escapeHtml(w.gradient || "linear-gradient(135deg,#2563eb,#1d4ed8)") + "'><span class='logo-box'><img src='" + escapeHtml(w.logo) + "' alt='" + escapeHtml(w.title) + " logo' loading='lazy'></span></div>"
+          : w.image
           ? "<img src='" + escapeHtml(w.image) + "' alt='" + escapeHtml(w.title) + "' loading='lazy'>"
-          : "<div class='cover-text' style='background:" + escapeHtml(w.gradient || "linear-gradient(135deg,#1e9dff,#0b3d91)") + "'><b>" + escapeHtml(w.title) + "</b><small>" + escapeHtml(w.subtitle || "") + "</small></div>";
+          : "<div class='cover-text' style='background:" + escapeHtml(w.gradient || "linear-gradient(135deg,#2563eb,#1d4ed8)") + "'><b>" + escapeHtml(w.title) + "</b><small>" + escapeHtml(w.subtitle || "") + "</small></div>";
         const badge = w.badge
           ? "<span class='work-badge' style='background:" + escapeHtml(w.badgeColor || "#2196f3") + "'>" + escapeHtml(w.badge) + "</span>"
           : "";
