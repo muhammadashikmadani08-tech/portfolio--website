@@ -68,23 +68,32 @@
   // ---- Works grid ----
   const worksEl = $("#works-grid");
   if (worksEl && Array.isArray(config.works)) {
-    worksEl.innerHTML = config.works
-      .map((w) => {
-        const cover = w.logo
-          ? "<div class='cover-logo' style='background:" + escapeHtml(w.gradient || "linear-gradient(135deg,#2563eb,#1d4ed8)") + "'><span class='logo-box'><img src='" + escapeHtml(w.logo) + "' alt='" + escapeHtml(w.title) + " logo' loading='lazy'></span></div>"
-          : w.image
-          ? "<img src='" + escapeHtml(w.image) + "' alt='" + escapeHtml(w.title) + "' loading='lazy'>"
-          : "<div class='cover-text' style='background:" + escapeHtml(w.gradient || "linear-gradient(135deg,#2563eb,#1d4ed8)") + "'><b>" + escapeHtml(w.title) + "</b><small>" + escapeHtml(w.subtitle || "") + "</small></div>";
-        const badge = w.badge
-          ? "<span class='work-badge' style='background:" + escapeHtml(w.badgeColor || "#2196f3") + "'>" + escapeHtml(w.badge) + "</span>"
-          : "";
-        const inner = "<div class='work-cover'>" + cover + badge + "</div>" +
-          "<div class='work-body'><h3>" + escapeHtml(w.title) + "</h3><p>" + escapeHtml(w.description || "") + "</p></div>";
-        return w.link
-          ? "<a class='work-card' href='" + escapeHtml(w.link) + "' target='_blank' rel='noopener'>" + inner + "</a>"
-          : "<article class='work-card'>" + inner + "</article>";
-      })
-      .join("");
+    const cats = ["All", "Websites", "Android Apps", "News Portal", "Islamic"];
+    const bar = document.createElement("div");
+    bar.className = "works-filters";
+    bar.innerHTML = cats.map((c, i) => "<button type='button' class='filter-pill" + (i === 0 ? " active" : "") + "' data-cat='" + c + "'>" + c + "</button>").join("");
+    worksEl.parentNode.insertBefore(bar, worksEl);
+    const renderWorks = (cat) => {
+      worksEl.innerHTML = config.works
+        .filter((w) => cat === "All" || w.category === cat)
+        .map((w) => {
+          const cover = w.image
+            ? "<img src='" + escapeHtml(w.image) + "' alt='" + escapeHtml(w.title) + "' loading='lazy'>"
+            : "<div class='cover-logo' style='background:" + escapeHtml(w.gradient || "linear-gradient(135deg,#2563eb,#1d4ed8)") + "'><span class='logo-box'><img src='" + escapeHtml(w.logo || "") + "' alt='" + escapeHtml(w.title) + " logo' loading='lazy'></span></div>";
+          const badge = w.badge ? "<span class='work-badge' style='background:" + escapeHtml(w.badgeColor || "#2563eb") + "'>" + escapeHtml(w.badge) + "</span>" : "";
+          const live = w.link ? "<a class='work-btn ghost' href='" + escapeHtml(w.link) + "' target='_blank' rel='noopener'>👁 Live Preview</a>" : "<span class='work-btn ghost disabled'>👁 Live Preview</span>";
+          const details = w.link ? "<a class='work-btn solid' href='" + escapeHtml(w.link) + "' target='_blank' rel='noopener'>View Details →</a>" : "<span class='work-btn solid disabled'>View Details →</span>";
+          return "<article class='work-card'><div class='work-cover'>" + cover + badge + "</div>"
+            + "<div class='work-body'><h3>" + escapeHtml(w.title) + "</h3><p>" + escapeHtml(w.description || "") + "</p>"
+            + "<div class='work-actions'>" + live + details + "</div></div></article>";
+        }).join("");
+    };
+    renderWorks("All");
+    bar.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-pill"); if (!btn) return;
+      bar.querySelectorAll(".filter-pill").forEach((b) => b.classList.toggle("active", b === btn));
+      renderWorks(btn.dataset.cat);
+    });
   }
 
   // ---- Stats ----
