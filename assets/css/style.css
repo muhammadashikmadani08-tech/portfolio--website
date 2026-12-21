@@ -272,3 +272,41 @@ footer a { color: var(--muted); text-decoration: none; }
   .hero-photo-circle::before { animation: none; transform: translate(-50%, -50%); }
 }
 .hero-photo-circle img { position: relative; z-index: 2; }
+
+/* Split hero like Clean Light mockup: text left, circular photo right */
+@media (min-width: 821px) {
+  .hero-center {
+    text-align: left;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    grid-template-areas:
+      "name photo"
+      "role photo"
+      "divider photo"
+      "bio photo"
+      "actions photo";
+    align-items: center;
+    column-gap: 36px;
+    padding: 44px 40px;
+  }
+  .hero-center h1 { grid-area: name; white-space: normal; align-self: end; }
+  .hero-center .hero-role { grid-area: role; }
+  .hero-center .hero-divider { grid-area: divider; margin: 0 0 16px; }
+  .hero-center .hero-bio { grid-area: bio; margin: 0 0 24px; }
+  .hero-center .hero-actions { grid-area: actions; justify-content: flex-start; align-self: start; }
+  .hero-photo-circle { grid-area: photo; margin-bottom: 0; }
+  .hero-photo-circle img { width: min(340px, 32vw); height: min(340px, 32vw); }
+}
+/* Dotted circle ring around the photo, like the mockup */
+.hero-photo-circle::before {
+  width: min(376px, 80vw);
+  height: min(376px, 80vw);
+  background: none;
+  border: 5px dotted var(--accent-2);
+  filter: none;
+  opacity: .95;
+  animation: hero-glow-spin 40s linear infinite;
+}
+@media (min-width: 821px) {
+  .hero-photo-circle::before { width: min(376px, 35vw); height: min(376px, 35vw); }
+}
