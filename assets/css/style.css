@@ -318,3 +318,7 @@ footer a { color: var(--muted); text-decoration: none; }
   .hero-photo-circle::before { width: min(366px, 35vw); height: min(366px, 35vw); }
   .hero-photo-circle { margin-bottom: 0; }
 }
+
+/* Photo border itself becomes the dotted circle */
+.hero-photo-circle::before { display: none; }
+.hero-photo-circle img { border: 5px dotted var(--accent-2); }
