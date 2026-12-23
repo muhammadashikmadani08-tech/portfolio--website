@@ -63,6 +63,50 @@
         "<span>" + escapeHtml(s.name) + "</span></div>"
       )
       .join("");
+
+    // Mobile only: gentle auto-slide for the 2-row skills strip.
+    // Pauses while the user touches/drags it, then resumes after a pause.
+    const mobileSkills = window.matchMedia("(max-width: 768px)");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let skillsTimer = null;
+    let skillsResumeTimer = null;
+    let skillsInView = true;
+
+    const stopSkillsAuto = () => {
+      if (skillsTimer) { clearInterval(skillsTimer); skillsTimer = null; }
+    };
+    const startSkillsAuto = () => {
+      stopSkillsAuto();
+      if (!mobileSkills.matches || reduceMotion.matches) return;
+      skillsTimer = setInterval(() => {
+        if (!skillsInView || document.hidden) return;
+        const maxScroll = skillsEl.scrollWidth - skillsEl.clientWidth;
+        if (maxScroll <= 4) return;
+        const tile = skillsEl.querySelector(".skill-tile");
+        const step = tile ? tile.offsetWidth + 14 : skillsEl.clientWidth / 3;
+        if (skillsEl.scrollLeft >= maxScroll - 4) {
+          skillsEl.scrollTo({ left: 0, behavior: "smooth" });
+        } else {
+          skillsEl.scrollBy({ left: step, behavior: "smooth" });
+        }
+      }, 2800);
+    };
+    const pauseSkillsAuto = () => {
+      stopSkillsAuto();
+      if (skillsResumeTimer) clearTimeout(skillsResumeTimer);
+      skillsResumeTimer = setTimeout(startSkillsAuto, 8000);
+    };
+
+    ["pointerdown", "touchstart", "wheel"].forEach((ev) =>
+      skillsEl.addEventListener(ev, pauseSkillsAuto, { passive: true })
+    );
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        skillsInView = entries[0].isIntersecting;
+      }, { threshold: 0.2 }).observe(skillsEl);
+    }
+    if (mobileSkills.addEventListener) mobileSkills.addEventListener("change", startSkillsAuto);
+    startSkillsAuto();
   }
 
   // ---- Works grid ----
