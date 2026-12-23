@@ -349,3 +349,54 @@ footer a { color: var(--muted); text-decoration: none; }
 .work-btn.ghost { border: 1.5px solid #93c5fd; color: #1d4ed8; background: #fff; }
 .work-btn.solid { background: #1d4ed8; color: #fff; }
 .work-btn.disabled { opacity: .45; }
+
+/* Recent Works — mobile horizontal cards (reference image, 23 Dec 2026; revertible)
+   Mobile only: desktop layout above is untouched. */
+@media (max-width: 768px) {
+  #works .wrap { padding: 0 10px; }
+  #works .panel {
+    padding: 20px 12px 22px;
+    background: linear-gradient(180deg, #e8f3ff 0%, #f4f9ff 55%, #eaf5ff 100%);
+  }
+  .works-filters {
+    flex-wrap: nowrap; overflow-x: auto; gap: 8px;
+    margin-top: 18px; padding: 2px 2px 8px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .works-filters::-webkit-scrollbar { display: none; }
+  .filter-pill {
+    flex: 0 0 auto; padding: 9px 16px; font-size: 13.5px;
+    border-color: #d7e6f7; box-shadow: 0 4px 14px rgba(37,99,235,.10);
+  }
+  .filter-pill.active { background: #0b4fd6; border-color: #0b4fd6; }
+  .filter-pill:nth-child(2)::before { content: "🌐 "; }
+  .filter-pill:nth-child(3)::before { content: "🤖 "; }
+  .filter-pill:nth-child(4)::before { content: "📰 "; }
+  .filter-pill:nth-child(5)::before { content: "🕌 "; }
+  .works-grid { gap: 14px; margin-top: 10px; }
+  .work-card {
+    display: grid; grid-template-columns: 40% 1fr;
+    border-radius: 22px; border-color: #e2ecf8;
+    box-shadow: 0 10px 26px rgba(15,23,42,.10);
+  }
+  .work-card:hover { transform: none; }
+  .work-cover { height: auto; min-height: 168px; }
+  .work-cover > img { position: absolute; inset: 0; }
+  .cover-logo { padding: 34px 8px 12px; }
+  .logo-box { width: 92%; height: 92px; padding: 8px 10px; border-radius: 14px; }
+  .logo-box img { max-height: 76px; }
+  .work-badge {
+    left: 8px; top: 8px; font-size: 11px; font-weight: 800;
+    padding: 6px 10px; box-shadow: 0 4px 12px rgba(15,23,42,.22);
+    max-width: calc(100% - 16px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .work-body { padding: 14px 14px 14px 12px; display: flex; flex-direction: column; }
+  .work-body h3 { font-size: 16.5px; line-height: 1.25; color: #0b1e3a; }
+  .work-body p { font-size: 12.5px; line-height: 1.5; min-height: 0; margin-top: 6px; color: #4b5f7d; }
+  .work-actions { gap: 7px; margin-top: auto; padding-top: 12px; }
+  .work-btn {
+    font-size: 11px; padding: 9px 4px; white-space: nowrap;
+  }
+  .work-btn.ghost { border-color: #7fb0f5; color: #0b4fd6; }
+  .work-btn.solid { background: #0b4fd6; }
+}
