@@ -195,6 +195,34 @@
   // ---- Footer year ----
   $$("[data-year]").forEach((el) => { el.textContent = String(new Date().getFullYear()); });
 
+  // ---- Contact form: hidden until opened (blue CTA box toggles it;
+  // menu / bottom-nav / Hire Me links open it and scroll there) ----
+  const contactSection = $("#contact");
+  const ctaBtn = $("#cta-contact-btn");
+  const closeBtn = $("#contact-close");
+  const openContact = (scroll) => {
+    if (!contactSection) return;
+    contactSection.hidden = false;
+    contactSection.classList.add("open");
+    if (ctaBtn) ctaBtn.setAttribute("aria-expanded", "true");
+    if (scroll) contactSection.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  const closeContact = () => {
+    if (!contactSection) return;
+    contactSection.hidden = true;
+    contactSection.classList.remove("open");
+    if (ctaBtn) ctaBtn.setAttribute("aria-expanded", "false");
+  };
+  $$('a[href="#contact"]').forEach((a) => {
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (a === ctaBtn && contactSection && !contactSection.hidden) closeContact();
+      else openContact(true);
+    });
+  });
+  if (closeBtn) closeBtn.addEventListener("click", closeContact);
+  if (window.location.hash === "#contact") openContact(false);
+
   // ---- Contact form: validation + safe draft (no backend by default) ----
   const form = $("#contact-form");
   const result = $("#form-result");
