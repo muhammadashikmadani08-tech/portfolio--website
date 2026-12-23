@@ -127,8 +127,10 @@
       worksEl.innerHTML = orderedWorks
         .filter((w) => cat === "All" || w.category === cat)
         .map((w) => {
-          // Website cards get a browser-frame bar (dots + real address from
-          // the link); it is only shown on mobile — desktop stays as before.
+          // Website cards get a browser-frame bar with the real address from
+          // the link (no coloured dots — the address gets the full width);
+          // it is only shown on mobile — desktop stays as before. Longer
+          // addresses get a smaller-font class so the whole address shows.
           let address = "";
           if (w.link) {
             try {
@@ -136,9 +138,10 @@
               address = u.hostname + (u.pathname !== "/" ? u.pathname.replace(/\/$/, "") : "");
             } catch { address = w.link; }
           }
+          const urlClass = address.length > 40 ? "browser-url url-xlong"
+            : address.length > 24 ? "browser-url url-long" : "browser-url";
           const browserBar = "<div class='browser-bar' aria-hidden='true'>"
-            + "<span class='browser-dot dot-red'></span><span class='browser-dot dot-yellow'></span><span class='browser-dot dot-green'></span>"
-            + "<span class='browser-url'>🔒 " + escapeHtml(address) + "</span></div>";
+            + "<span class='" + urlClass + "'>🔒 " + escapeHtml(address).replaceAll("/", "/<wbr>") + "</span></div>";
           const cover = w.image
             ? "<div class='browser-frame'>" + browserBar + "<img src='" + escapeHtml(w.image) + "' alt='" + escapeHtml(w.title) + "' loading='lazy'></div>"
             : "<div class='cover-logo' style='background:" + escapeHtml(w.gradient || "linear-gradient(135deg,#2563eb,#1d4ed8)") + "'><span class='logo-box'><img src='" + escapeHtml(w.logo || "") + "' alt='" + escapeHtml(w.title) + " logo' loading='lazy'></span></div>";
