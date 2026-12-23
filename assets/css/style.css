@@ -382,12 +382,15 @@ footer a { color: var(--muted); text-decoration: none; }
   .work-card:hover { transform: none; }
   .work-cover { height: auto; min-height: 168px; }
   .work-cover > img { position: absolute; inset: 0; }
-  /* Website/screenshot cards: thin solid-colour frame around the screenshot
-     (like the Android logo cards, but slimmer — 23 Dec 2026, revertible).
-     Per-card gradient matched from the badge colour; logo cards untouched. */
+  /* Website/screenshot cards: solid colour from the top down to about
+     one-third of the left column (user's red mark, 23 Dec 2026), badge
+     sitting on that solid band; screenshot below it with a thin frame
+     on the sides/bottom. Per-card gradient matched from the badge
+     colour; Android logo cards untouched. Revertible. */
   .work-cover:has(> img) { background: linear-gradient(135deg,#42a5f5,#0b3d91); }
   .work-cover:has(> img) > img {
-    inset: 7px; width: calc(100% - 14px); height: calc(100% - 14px);
+    inset: 32% 7px 7px 7px;
+    width: calc(100% - 14px); height: calc(68% - 7px);
     border-radius: 15px;
   }
   .work-cover:has(> img):has(.work-badge[style*="2e7d32"]) { background: linear-gradient(135deg,#66bb6a,#1b5e20); }
