@@ -121,13 +121,25 @@
       worksEl.innerHTML = config.works
         .filter((w) => cat === "All" || w.category === cat)
         .map((w) => {
+          // Website cards get a browser-frame bar (dots + real address from
+          // the link); it is only shown on mobile — desktop stays as before.
+          let address = "";
+          if (w.link) {
+            try {
+              const u = new URL(w.link);
+              address = u.hostname + (u.pathname !== "/" ? u.pathname.replace(/\/$/, "") : "");
+            } catch { address = w.link; }
+          }
+          const browserBar = "<div class='browser-bar' aria-hidden='true'>"
+            + "<span class='browser-dot dot-red'></span><span class='browser-dot dot-yellow'></span><span class='browser-dot dot-green'></span>"
+            + "<span class='browser-url'>🔒 " + escapeHtml(address) + "</span></div>";
           const cover = w.image
-            ? "<img src='" + escapeHtml(w.image) + "' alt='" + escapeHtml(w.title) + "' loading='lazy'>"
+            ? "<div class='browser-frame'>" + browserBar + "<img src='" + escapeHtml(w.image) + "' alt='" + escapeHtml(w.title) + "' loading='lazy'></div>"
             : "<div class='cover-logo' style='background:" + escapeHtml(w.gradient || "linear-gradient(135deg,#2563eb,#1d4ed8)") + "'><span class='logo-box'><img src='" + escapeHtml(w.logo || "") + "' alt='" + escapeHtml(w.title) + " logo' loading='lazy'></span></div>";
           const badge = w.badge ? "<span class='work-badge' style='background:" + escapeHtml(w.badgeColor || "#2563eb") + "'>" + escapeHtml(w.badge) + "</span>" : "";
           const live = w.link ? "<a class='work-btn ghost' href='" + escapeHtml(w.link) + "' target='_blank' rel='noopener'>👁 Live Preview</a>" : "<span class='work-btn ghost disabled'>👁 Live Preview</span>";
           const details = w.link ? "<a class='work-btn solid' href='" + escapeHtml(w.link) + "' target='_blank' rel='noopener'>View Details →</a>" : "<span class='work-btn solid disabled'>View Details →</span>";
-          return "<article class='work-card'><div class='work-cover'>" + cover + badge + "</div>"
+          return "<article class='work-card" + (w.image ? " is-browser" : " is-app") + "'><div class='work-cover'>" + cover + badge + "</div>"
             + "<div class='work-body'><h3>" + escapeHtml(w.title) + "</h3><p>" + escapeHtml(w.description || "") + "</p>"
             + "<div class='work-actions'>" + live + details + "</div></div></article>";
         }).join("");
