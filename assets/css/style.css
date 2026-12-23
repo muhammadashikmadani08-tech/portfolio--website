@@ -447,46 +447,51 @@ footer a { color: var(--muted); text-decoration: none; }
   }
 }
 
-/* Recent Works — mobile browser-frame cards (Frame 3, chosen 23 Dec 2026; revertible)
-   Website/screenshot cards become vertical browser mockups on mobile only:
-   browser bar (three dots + real address), big screenshot, badge, title,
-   description, buttons. Android logo cards and the desktop layout above
-   are untouched. */
+/* Recent Works — mobile browser-frame cards (user's edited reference,
+   23 Dec 2026; revertible). Website cards stay horizontal like the other
+   cards: small browser frame on the left (three dots + real address bar
+   over the screenshot), title/description/buttons on the right, compact
+   height with no extra white space at the bottom. Android logo cards and
+   the desktop layout above are untouched. */
 .browser-bar { display: none; }
 .browser-frame { height: 100%; }
 .browser-frame > img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
 @media (max-width: 768px) {
-  .works-grid { gap: 16px; }
-  .work-card.is-browser { display: block; padding: 14px; }
-  .work-card.is-browser .work-cover { height: auto; min-height: 0; overflow: visible; }
+  .work-card.is-browser { grid-template-columns: 40% 1fr; align-items: stretch; }
+  .work-card.is-browser .work-cover {
+    height: auto; min-height: 0; overflow: visible;
+    display: flex; flex-direction: column; align-items: flex-start;
+    padding: 10px 0 10px 10px;
+  }
   .work-card.is-browser .browser-frame {
-    height: auto; border: 1.5px solid #d7e6f7; border-radius: 18px;
+    width: 100%; height: auto;
+    border: 1.5px solid #d7e6f7; border-radius: 14px;
     overflow: hidden; background: #fff;
-    box-shadow: 0 8px 22px rgba(15,23,42,.08);
+    box-shadow: 0 6px 16px rgba(15,23,42,.08);
   }
   .work-card.is-browser .browser-bar {
-    display: flex; align-items: center; gap: 7px;
-    padding: 10px 12px; background: #f4f8fd;
+    display: flex; align-items: center; gap: 4px;
+    padding: 6px 7px; background: #f4f8fd;
     border-bottom: 1px solid #e2ecf8;
   }
-  .browser-dot { width: 11px; height: 11px; border-radius: 50%; flex: 0 0 auto; }
+  .browser-dot { width: 7px; height: 7px; border-radius: 50%; flex: 0 0 auto; }
   .dot-red { background: #ff5f57; }
   .dot-yellow { background: #febc2e; }
   .dot-green { background: #28c840; }
   .browser-url {
-    flex: 1; min-width: 0; margin-left: 6px;
+    flex: 1; min-width: 0; margin-left: 2px;
     background: #fff; border: 1px solid #dbe7f5; border-radius: 999px;
-    padding: 6px 12px; font-size: 13px; font-weight: 600; color: #33506e;
+    padding: 3px 7px; font-size: 9.5px; font-weight: 600; color: #33506e;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .work-card.is-browser .browser-frame > img { height: 215px; }
-  .work-card.is-browser .work-badge {
-    position: static; display: inline-block; margin-top: 14px;
-    font-size: 12.5px; padding: 7px 14px; max-width: 100%;
+  .work-card.is-browser .browser-frame > img {
+    height: auto; aspect-ratio: 16 / 10;
+    object-fit: cover; object-position: top center;
   }
-  .work-card.is-browser .work-body { padding: 12px 2px 2px; display: block; }
-  .work-card.is-browser .work-body h3 { font-size: 20px; }
-  .work-card.is-browser .work-body p { font-size: 14px; line-height: 1.55; margin-top: 7px; }
-  .work-card.is-browser .work-actions { gap: 10px; margin-top: 16px; padding-top: 0; }
-  .work-card.is-browser .work-btn { font-size: 13.5px; padding: 12px 6px; }
+  .work-card.is-browser .work-badge {
+    position: static; display: inline-block; margin-top: 8px;
+    font-size: 10.5px; padding: 5px 9px; max-width: 100%;
+  }
+  .work-card.is-browser .work-body { padding: 12px 12px 12px 12px; }
+  .work-card.is-browser .work-actions { padding-top: 10px; }
 }
