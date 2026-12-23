@@ -382,6 +382,20 @@ footer a { color: var(--muted); text-decoration: none; }
   .work-card:hover { transform: none; }
   .work-cover { height: auto; min-height: 168px; }
   .work-cover > img { position: absolute; inset: 0; }
+  /* Website/screenshot cards: thin solid-colour frame around the screenshot
+     (like the Android logo cards, but slimmer — 23 Dec 2026, revertible).
+     Per-card gradient matched from the badge colour; logo cards untouched. */
+  .work-cover:has(> img) { background: linear-gradient(135deg,#42a5f5,#0b3d91); }
+  .work-cover:has(> img) > img {
+    inset: 7px; width: calc(100% - 14px); height: calc(100% - 14px);
+    border-radius: 15px;
+  }
+  .work-cover:has(> img):has(.work-badge[style*="2e7d32"]) { background: linear-gradient(135deg,#66bb6a,#1b5e20); }
+  .work-cover:has(> img):has(.work-badge[style*="0f766e"]) { background: linear-gradient(135deg,#2dd4bf,#115e59); }
+  .work-cover:has(> img):has(.work-badge[style*="ef6c00"]) { background: linear-gradient(135deg,#ffb74d,#e65100); }
+  .work-cover:has(> img):has(.work-badge[style*="1565c0"]) { background: linear-gradient(135deg,#64b5f6,#0d47a1); }
+  .work-cover:has(> img):has(.work-badge[style*="00796b"]) { background: linear-gradient(135deg,#4db6ac,#004d40); }
+  .work-cover:has(> img):has(.work-badge[style*="e53935"]) { background: linear-gradient(135deg,#4fc3f7,#0b3d91); }
   .cover-logo { padding: 34px 8px 12px; }
   .logo-box { width: 92%; height: 92px; padding: 8px 10px; border-radius: 14px; }
   .logo-box img { max-height: 76px; }
