@@ -417,3 +417,32 @@ footer a { color: var(--muted); text-decoration: none; }
   .work-btn.ghost { border-color: #7fb0f5; color: #0b4fd6; }
   .work-btn.solid { background: #0b4fd6; }
 }
+
+/* My Skills — mobile 2-row horizontal slide (23 Dec 2026; revertible)
+   Mobile only: 2 rows visible, remaining skills slide in from the side.
+   Desktop grid above is untouched. */
+@media (max-width: 768px) {
+  .skills-grid {
+    display: grid;
+    grid-template-rows: repeat(2, auto);
+    grid-template-columns: repeat(6, calc((100% - 28px) / 3));
+    grid-auto-flow: row;
+    gap: 14px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 2px 2px 10px;
+    margin-top: 22px;
+  }
+  .skills-grid::-webkit-scrollbar { display: none; }
+  .skill-tile {
+    scroll-snap-align: start;
+    min-width: 0;
+  }
+  .skill-tile span {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+}
