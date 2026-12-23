@@ -449,10 +449,10 @@ footer a { color: var(--muted); text-decoration: none; }
 
 /* Recent Works — mobile browser-frame cards (user's edited reference,
    23 Dec 2026; revertible). Website cards stay horizontal like the other
-   cards: small browser frame on the left (three dots + real address bar
-   over the screenshot), title/description/buttons on the right, compact
-   height with no extra white space at the bottom. Android logo cards and
-   the desktop layout above are untouched. */
+   cards: small browser frame on the left (full-width address bar over the
+   screenshot, no coloured dots), title/description/buttons on the right,
+   compact height with no extra white space at the bottom. Android logo
+   cards and the desktop layout above are untouched. */
 .browser-bar { display: none; }
 .browser-frame { height: 100%; }
 .browser-frame > img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
@@ -470,20 +470,22 @@ footer a { color: var(--muted); text-decoration: none; }
     box-shadow: 0 6px 16px rgba(15,23,42,.08);
   }
   .work-card.is-browser .browser-bar {
-    display: flex; align-items: center; gap: 4px;
-    padding: 6px 7px; background: #f4f8fd;
+    display: flex; align-items: center;
+    padding: 6px 6px; background: #f4f8fd;
     border-bottom: 1px solid #e2ecf8;
   }
-  .browser-dot { width: 7px; height: 7px; border-radius: 50%; flex: 0 0 auto; }
-  .dot-red { background: #ff5f57; }
-  .dot-yellow { background: #febc2e; }
-  .dot-green { background: #28c840; }
+  /* Address pill takes the whole bar width (dots removed 23 Dec 2026).
+     Short addresses sit on one line; long ones shrink and wrap instead
+     of being cut off with an ellipsis, so the full address stays readable. */
   .browser-url {
-    flex: 1; min-width: 0; margin-left: 2px;
-    background: #fff; border: 1px solid #dbe7f5; border-radius: 999px;
-    padding: 3px 7px; font-size: 9.5px; font-weight: 600; color: #33506e;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    flex: 1; min-width: 0;
+    background: #fff; border: 1px solid #dbe7f5; border-radius: 10px;
+    padding: 3px 6px; font-size: 10px; font-weight: 600; color: #33506e;
+    line-height: 1.35; text-align: center;
+    overflow-wrap: anywhere; word-break: break-word;
   }
+  .browser-url.url-long { font-size: 8.5px; letter-spacing: -.1px; }
+  .browser-url.url-xlong { font-size: 7.8px; letter-spacing: -.2px; padding: 3px 4px; }
   .work-card.is-browser .browser-frame > img {
     height: auto; aspect-ratio: 16 / 10;
     object-fit: cover; object-position: top center;
