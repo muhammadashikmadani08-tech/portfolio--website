@@ -7,7 +7,7 @@
   <meta name="description" content="Muhammad Ashik Madani — Digital Creator, Web Developer and AI Video Producer from Bangladesh. Websites, apps, AI videos and digital content.">   <link rel="canonical" href="https://muhammadashikmadani08-tech.github.io/portfolio--website/">   <meta name="robots" content="index, follow">   <meta property="og:type" content="website">   <meta property="og:title" content="Muhammad Ashik Madani — Portfolio">   <meta property="og:description" content="Digital Creator, Web Developer and AI Video Producer from Bangladesh. I create websites, apps, AI videos, and digital content to bring ideas to life.">   <meta property="og:url" content="https://muhammadashikmadani08-tech.github.io/portfolio--website/">   <meta property="og:image" content="https://muhammadashikmadani08-tech.github.io/portfolio--website/assets/images/profile-photo-circle-v4.png">   <meta name="twitter:card" content="summary">   <script type="application/ld+json">   {     "@context": "https://schema.org",     "@type": "Person",     "name": "Muhammad Ashik Madani",     "jobTitle": "Digital Creator | Web Developer | AI Video Producer",     "url": "https://muhammadashikmadani08-tech.github.io/portfolio--website/",     "image": "https://muhammadashikmadani08-tech.github.io/portfolio--website/assets/images/profile-photo-circle-v4.png",     "sameAs": ["https://www.facebook.com/muhammadashikmadani", "https://github.com/muhammadashikmadani08-tech"]   }   </script>
   <!-- No API keys or secrets are used on this page. All editable text lives in assets/js/config.js -->
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261223-8">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261223-9">
 </head>
 <body>
 
@@ -99,17 +99,29 @@
     </div>
   </section>
 
+
+  <!-- Let's Work Together -->
+  <section id="cta">
+    <div class="wrap">
+      <div class="cta-panel">
+        <h2>Let's Work Together</h2>
+        <p>Have a project in mind? Let's discuss and make it real.</p>
+        <a class="btn btn-white" id="cta-contact-btn" href="#contact" aria-expanded="false" aria-controls="contact">✈ Contact Me</a>
+      </div>
+    </div>
+  </section>
+
   <!-- Contact -->
-  <section id="contact">
+  <section id="contact" class="contact-section" hidden>
     <div class="wrap">
       <div class="panel contact-grid">
+        <button class="contact-close" id="contact-close" type="button" aria-label="Close contact form">✕</button>
         <div>
           <h2 class="section-title">Let's Work <span class="blue">Together</span></h2>
-          <p style="margin-top:14px">Send a message below. This site has no backend, so the form creates a safe email draft — no data is stored on a server. If you add a Formspree ID in <code>config.js</code>, messages will go to Formspree instead.</p>
+          <p style="margin-top:14px">Send a message below.</p>
           <p><strong>Email:</strong> <a data-email-link href="mailto:you@example.com"><span data-site-email>you@example.com</span></a></p>
           <p><strong>GitHub:</strong> <a data-github-link href="https://github.com/muhammadashikmadani08-tech" target="_blank" rel="noopener">github.com/muhammadashikmadani08-tech</a></p>
           <p><a data-facebook-link href="#" target="_blank" rel="noopener">Facebook profile</a></p>
-          <p class="edit-note"><a href="admin/">Open the local admin panel</a> — edit content in your browser and download an updated <code>config.js</code>. It does not change the live site until you commit that file to GitHub.</p>
         </div>
         <form id="contact-form" novalidate>
           <label for="f-name">Your name</label>
@@ -123,17 +135,6 @@
           <div class="form-result" id="form-result" hidden></div>
           <button class="btn btn-ghost" id="copy-message-btn" type="button" hidden style="margin-top:12px">Copy Message</button>
         </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- Let's Work Together -->
-  <section id="cta">
-    <div class="wrap">
-      <div class="cta-panel">
-        <h2>Let's Work Together</h2>
-        <p>Have a project in mind? Let's discuss and make it real.</p>
-        <a class="btn btn-white" href="#contact">✈ Contact Me</a>
       </div>
     </div>
   </section>
@@ -168,6 +169,6 @@
 </nav>
 
 <script src="assets/js/config.js?v=20261222-2"></script>
-<script src="assets/js/script.js?v=20261223-4"></script>
+<script src="assets/js/script.js?v=20261223-5"></script>
 </body>
 </html>
