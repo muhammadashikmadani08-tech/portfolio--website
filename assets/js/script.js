@@ -117,8 +117,14 @@
     bar.className = "works-filters";
     bar.innerHTML = cats.map((c, i) => "<button type='button' class='filter-pill" + (i === 0 ? " active" : "") + "' data-cat='" + c + "'>" + c + "</button>").join("");
     worksEl.parentNode.insertBefore(bar, worksEl);
+    // Android Apps always sit at the very end (desktop + mobile, every
+    // filter); everything else keeps its config order. New Android apps
+    // added via the admin panel land at the end too.
+    const orderedWorks = config.works
+      .filter((w) => w.category !== "Android Apps")
+      .concat(config.works.filter((w) => w.category === "Android Apps"));
     const renderWorks = (cat) => {
-      worksEl.innerHTML = config.works
+      worksEl.innerHTML = orderedWorks
         .filter((w) => cat === "All" || w.category === cat)
         .map((w) => {
           // Website cards get a browser-frame bar (dots + real address from
