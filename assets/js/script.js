@@ -220,20 +220,11 @@
     drawer.addEventListener("click", (e) => { if (e.target.tagName === "A") drawer.classList.remove("open"); });
   }
 
-  // ---- Bottom nav active state ----
-  const navLinks = $$(".bottom-nav a");
-  navLinks.forEach((a) => {
-    a.addEventListener("click", () => {
-      navLinks.forEach((x) => x.classList.remove("active"));
-      a.classList.add("active");
-    });
-  });
-
   // ---- Footer year ----
   $$("[data-year]").forEach((el) => { el.textContent = String(new Date().getFullYear()); });
 
   // ---- Contact form: hidden until opened (blue CTA box toggles it;
-  // menu / bottom-nav / Hire Me links open it and scroll there) ----
+  // menu / Hire Me links open it and scroll there) ----
   const contactSection = $("#contact");
   const ctaBtn = $("#cta-contact-btn");
   const closeBtn = $("#contact-close");
