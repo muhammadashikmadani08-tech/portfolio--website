@@ -117,6 +117,41 @@
     bar.className = "works-filters";
     bar.innerHTML = cats.map((c, i) => "<button type='button' class='filter-pill" + (i === 0 ? " active" : "") + "' data-cat='" + c + "'>" + c + "</button>").join("");
     worksEl.parentNode.insertBefore(bar, worksEl);
+    // Scroll-in floating animation (24 Dec 2026): heading, filter pills
+    // and cards fade in while floating up as they enter the screen,
+    // staggered ~100ms apart within each batch that comes into view.
+    // Runs again for the fresh cards after every filter change.
+    // Skipped entirely when the visitor prefers reduced motion, and
+    // everything simply stays visible if IntersectionObserver is absent.
+    const worksReduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let floatObserver = null;
+    if (!worksReduceMotion.matches && "IntersectionObserver" in window) {
+      floatObserver = new IntersectionObserver((entries) => {
+        entries
+          .filter((entry) => entry.isIntersecting)
+          .forEach((entry, i) => {
+            const el = entry.target;
+            floatObserver.unobserve(el);
+            el.style.setProperty("--float-delay", (i * 100) + "ms");
+            requestAnimationFrame(() => el.classList.add("is-visible"));
+            // Clean up after the float so hover transforms etc. behave
+            // exactly as before, with no leftover delay.
+            setTimeout(() => {
+              el.classList.remove("will-float", "is-visible");
+              el.style.removeProperty("--float-delay");
+            }, i * 100 + 800);
+          });
+      }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    }
+    const watchFloat = (els) => {
+      if (!floatObserver) return;
+      els.forEach((el) => {
+        if (!el) return;
+        el.classList.add("will-float");
+        floatObserver.observe(el);
+      });
+    };
+    watchFloat([document.querySelector("#works .works-head"), bar]);
     // Android Apps always sit at the very end (desktop + mobile, every
     // filter); everything else keeps its config order. New Android apps
     // added via the admin panel land at the end too.
@@ -152,6 +187,8 @@
             + "<div class='work-body'><h3>" + escapeHtml(w.title) + "</h3><p>" + escapeHtml(w.description || "") + "</p>"
             + "<div class='work-actions'>" + live + details + "</div></div></article>";
         }).join("");
+      // Fresh cards (first load and every filter change) float in too.
+      watchFloat(Array.from(worksEl.querySelectorAll(".work-card")));
     };
     renderWorks("All");
     bar.addEventListener("click", (e) => {

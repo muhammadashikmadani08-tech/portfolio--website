@@ -564,3 +564,35 @@ footer a { color: var(--muted); text-decoration: none; }
   .about-news-link { transition: none; }
   .about-news-link:hover, .about-news-link:focus-visible { transform: none; }
 }
+
+/* Recent Works — scroll-in floating animation (user, 24 Dec 2026).
+   Heading, filter pills and cards fade in while floating up when the
+   section is scrolled into view, staggered one after another (the
+   stagger delay is set per element from script.js). Classes are only
+   added by script.js, so with no JS everything stays visible. */
+#works .works-head.will-float,
+#works .works-filters.will-float,
+#works .work-card.will-float {
+  opacity: 0;
+  transform: translateY(30px);
+}
+#works .works-head.will-float.is-visible,
+#works .works-filters.will-float.is-visible,
+#works .work-card.will-float.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity .7s ease,
+    transform .7s cubic-bezier(.22, .61, .36, 1);
+  transition-delay: var(--float-delay, 0ms);
+  will-change: opacity, transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  #works .works-head.will-float,
+  #works .works-filters.will-float,
+  #works .work-card.will-float {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
