@@ -597,3 +597,9 @@ footer a { color: var(--muted); text-decoration: none; }
     transition: none;
   }
 }
+
+/* Hero buttons on small phones: keep Hire Me + Download CV tidy */
+@media (max-width: 480px) {
+  .hero-actions { justify-content: center; gap: 10px; }
+  .hero-actions .btn { padding: 12px 18px; font-size: 14.5px; }
+}
