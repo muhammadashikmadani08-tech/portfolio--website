@@ -47,6 +47,7 @@ a{color:#2563eb}
 <label>Role</label><input id="f-role">
 <label>Bio</label><textarea id="f-bio"></textarea>
 <label>Email</label><input id="f-email">
+<label style="display:flex;align-items:center;gap:10px;font-weight:700"><input type="checkbox" id="f-bottom-nav" style="width:auto"> নিচের navigation bar দেখাও</label>
 </div>
 
 <div class="card">
@@ -59,7 +60,7 @@ a{color:#2563eb}
 <div id="status"></div>
 </main>
 
-<script src="../assets/js/config.js?v=20261221-1"></script>
+<script>document.write('<script src="../assets/js/config.js?v='+Date.now()+'"><\/script>')</script>
 <script>
 (function(){
 "use strict";
@@ -67,9 +68,10 @@ var OWNER="muhammadashikmadani08-tech", REPO="portfolio--website", BRANCH="main"
 var $=function(id){return document.getElementById(id)};
 var status=function(m){$("status").textContent=m};
 var works=JSON.parse(JSON.stringify(SITE_CONFIG.works||[]));
-var pendingLogos={}; // index -> {name, base64}
+var pendingLogos={}; var pendingShots={}; // index -> {path, base64}
 $("f-name").value=SITE_CONFIG.name||""; $("f-role").value=SITE_CONFIG.role||"";
 $("f-bio").value=SITE_CONFIG.bio||""; $("f-email").value=SITE_CONFIG.email||"";
+$("f-bottom-nav").checked=SITE_CONFIG.showBottomNav===true;
 $("token").value=localStorage.getItem("gh_token")||"";
 $("save-token").onclick=function(){localStorage.setItem("gh_token",$("token").value.trim());status("✅ Token সেভ হয়েছে এই ব্রাউজারে।")};
 $("clear-token").onclick=function(){localStorage.removeItem("gh_token");$("token").value="";status("Token মুছে ফেলা হয়েছে।")};
@@ -85,6 +87,8 @@ function render(){
    +'<button class="btn ghost small" data-down="'+i+'" type="button">↓</button>'
    +'<button class="btn red small" data-del="'+i+'" type="button">মুছো</button></div>'
    +'<label>কাজের নাম</label><input data-f="title" data-i="'+i+'" value="'+esc(w.title)+'">'
+   +'<label>ক্যাটাগরি (ফিল্টার বাটনে কোনটায় দেখাবে)</label><select data-f="category" data-i="'+i+'">'+catOptions(w.category)+'</select>'
+   +'<label>কার্ডের ছবি / Screenshot বদলাতে চাইলে নতুন ছবি দাও</label><input type="file" accept="image/*" data-shot="'+i+'">'
    +'<label>লোগো ছবি বদলাতে চাইলে নতুন ছবি দাও</label><input type="file" accept="image/*" data-logo="'+i+'">'
    +'<label>Badge (যেমন: Website / Android App / News Portal)</label><input data-f="badge" data-i="'+i+'" value="'+esc(w.badge)+'">'
    +'<label>বিবরণ</label><textarea data-f="description" data-i="'+i+'">'+esc(w.description)+'</textarea>'
@@ -94,6 +98,10 @@ function render(){
  });
  $("works").innerHTML=html;
  bind();
+}
+function catOptions(cur){
+ var opts=["Websites","Android Apps","News Portal","Islamic"];
+ return opts.map(function(o){return '<option value="'+o+'"'+(o===cur?" selected":"")+'>'+o+'</option>'}).join("");
 }
 function gradOptions(cur){
  var opts=[["নীল","linear-gradient(135deg,#2aa5ff,#0b3d91)"],["সবুজ","linear-gradient(135deg,#66bb6a,#1b5e20)"],["টিল","linear-gradient(135deg,#2dd4bf,#115e59)"],["কমলা","linear-gradient(135deg,#ffb74d,#e65100)"],["বেগুনি","linear-gradient(135deg,#ba68c8,#4a148c)"],["লাল","linear-gradient(135deg,#ef5350,#b71c1c)"],["গোলাপি","linear-gradient(135deg,#f48fb1,#ad1457)"],["ধূসর","linear-gradient(135deg,#90a4ae,#37474f)"]];
@@ -106,6 +114,20 @@ function bind(){
  document.querySelectorAll("[data-del]").forEach(function(b){b.onclick=function(){if(confirm("এই কাজটা মুছে ফেলবে?")){works.splice(+b.dataset.del,1);render();}}});
  document.querySelectorAll("[data-up]").forEach(function(b){b.onclick=function(){var i=+b.dataset.up;if(i>0){var t=works[i-1];works[i-1]=works[i];works[i]=t;render();}}});
  document.querySelectorAll("[data-down]").forEach(function(b){b.onclick=function(){var i=+b.dataset.down;if(i<works.length-1){var t=works[i+1];works[i+1]=works[i];works[i]=t;render();}}});
+ document.querySelectorAll("[data-shot]").forEach(function(inp){
+  inp.onchange=function(){
+   var file=inp.files[0]; if(!file)return;
+   var r=new FileReader();
+   r.onload=function(){
+    var b64=String(r.result).split(",")[1];
+    var slug=(works[+inp.dataset.shot].title||"work").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"work";
+    var ext=(file.name.split(".").pop()||"jpg").toLowerCase();
+    pendingShots[inp.dataset.shot]={path:"assets/images/shots/"+slug+"-"+Date.now()+"."+ext,base64:b64};
+    status("কার্ডের ছবি তৈরি আছে, Publish চাপলে উঠে যাবে।");
+   };
+   r.readAsDataURL(file);
+  };
+ });
  document.querySelectorAll("[data-logo]").forEach(function(inp){
   inp.onchange=function(){
    var file=inp.files[0]; if(!file)return;
@@ -124,7 +146,7 @@ function bind(){
 var renderTimer=null;
 function renderKeep(){clearTimeout(renderTimer);renderTimer=setTimeout(render,800)}
 $("add-work").onclick=function(){
- works.push({title:"",logo:"",subtitle:"",badge:"Website",badgeColor:"#2563eb",gradient:"linear-gradient(135deg,#2aa5ff,#0b3d91)",description:"",link:""});
+ works.push({title:"",category:"Websites",image:"",logo:"",subtitle:"",badge:"Website",badgeColor:"#2563eb",gradient:"linear-gradient(135deg,#2aa5ff,#0b3d91)",description:"",link:""});
  render(); window.scrollTo(0,document.body.scrollHeight);
 };
 render();
@@ -149,6 +171,11 @@ $("publish").onclick=function(){
   chain=chain.then(function(){return putFile(p.path,p.base64,"Add logo from admin panel")})
    .then(function(){works[+i].logo=p.path});
  });
+ Object.keys(pendingShots).forEach(function(i){
+  var p=pendingShots[i];
+  chain=chain.then(function(){return putFile(p.path,p.base64,"Add work screenshot from admin panel")})
+   .then(function(){works[+i].image=p.path});
+ });
  chain.then(function(){return api("contents/assets/js/config.js?ref="+BRANCH)})
  .then(function(file){
   var text=decodeURIComponent(escape(atob(file.content.replace(/\n/g,""))));
@@ -156,13 +183,19 @@ $("publish").onclick=function(){
   text=replaceField(text,"role",$("f-role").value);
   text=replaceField(text,"bio",$("f-bio").value);
   text=replaceField(text,"email",$("f-email").value);
+  text=replaceBool(text,"showBottomNav",$("f-bottom-nav").checked);
   var worksJs="works: "+JSON.stringify(works,null,4).replace(/\n/g,"\n  ")+",";
   text=text.replace(/works:\s*\[[\s\S]*?\n  \],/,worksJs);
   return putFile("assets/js/config.js",b64encode(text),"Update portfolio from admin panel",file.sha);
  })
- .then(function(){pendingLogos={};status("✅ Publish হয়ে গেছে! ১-২ মিনিটে live সাইটে দেখা যাবে:\nhttps://muhammadashikmadani08-tech.github.io/portfolio--website/")})
+ .then(function(){pendingLogos={};pendingShots={};status("✅ Publish হয়ে গেছে! ১-২ মিনিটে live সাইটে দেখা যাবে:\nhttps://muhammadashikmadani08-tech.github.io/portfolio--website/")})
  .catch(function(e){status("❌ হয়নি: "+e.message+"\nToken ঠিক আছে কিনা আর Contents: Read and write দেওয়া আছে কিনা দেখো।")});
 };
+function replaceBool(text,key,val){
+ var re=new RegExp("(\\b"+key+":\\s*)(?:true|false)");
+ if(re.test(text))return text.replace(re,"$1"+(val?"true":"false"));
+ return text.replace(/(\bcvUrl:\s*"[^"]*",)/,"$1\n  "+key+": "+(val?"true":"false")+",");
+}
 function replaceField(text,key,val){
  var re=new RegExp("(\\b"+key+":\\s*\")[^\"]*(\")");
  return text.replace(re,"$1"+String(val).replace(/\\/g,"\\\\").replace(/"/g,'\\"')+"$2");
