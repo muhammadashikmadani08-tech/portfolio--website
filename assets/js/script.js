@@ -89,7 +89,7 @@
         } else {
           skillsEl.scrollBy({ left: step, behavior: "smooth" });
         }
-      }, 2800);
+      }, 1200);
     };
     const pauseSkillsAuto = () => {
       stopSkillsAuto();
