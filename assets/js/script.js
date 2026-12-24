@@ -53,6 +53,22 @@
     cvBtn.removeAttribute("target");
   }
 
+  // ---- Bottom navigation bar: config.showBottomNav দিয়ে on/off
+  // (admin panel-এর "নিচের navigation bar দেখাও" checkbox) ----
+  const bottomNav = $(".bottom-nav");
+  if (bottomNav) {
+    const showBottomNav = config.showBottomNav === true;
+    bottomNav.hidden = !showBottomNav;
+    document.body.classList.toggle("has-bottom-nav", showBottomNav);
+    const navLinks = $$(".bottom-nav a");
+    navLinks.forEach((a) => {
+      a.addEventListener("click", () => {
+        navLinks.forEach((x) => x.classList.remove("active"));
+        a.classList.add("active");
+      });
+    });
+  }
+
   // ---- Skills grid ----
   const skillsEl = $("#skills-grid");
   if (skillsEl && Array.isArray(config.skills)) {

@@ -25,6 +25,10 @@ const SITE_CONFIG = {
   // CV: CV PDF-এর লিংক বসালে "Download CV" বাটন কাজ করবে। খালি থাকলে বাটন Contact-এ নিয়ে যাবে।
   cvUrl: "",
 
+  // নিচের navigation bar: true হলে দেখাবে, false হলে লুকানো থাকবে।
+  // Admin panel থেকেও বদলানো যায়।
+  showBottomNav: false,
+
   // Skills — SAMPLE: রেফারেন্স ডিজাইনের স্কিলগুলো। নিজের স্কিল বসিয়ে নাও।
   // icon: devicon লোগোর লিংক। নিজের স্কিলের লোগো লাগলে https://devicons.github.io থেকে লিংক নাও।
   skills: [
